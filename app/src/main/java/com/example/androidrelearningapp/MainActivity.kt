@@ -4,12 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.androidrelearningapp.ui.theme.AndroidReLearningAppTheme
 
@@ -21,8 +25,8 @@ class MainActivity : ComponentActivity() {
             AndroidReLearningAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                        name = "Android${innerPadding}",
+                        modifier = Modifier.padding(innerPadding).background(Color.Blue)
                     )
                 }
             }
@@ -34,7 +38,14 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
-        modifier = modifier
+        modifier = modifier,
+        fontFamily = FontFamily.Cursive,
+        textDecoration = TextDecoration.combine(
+            listOf(
+                TextDecoration.LineThrough,
+                TextDecoration.Underline
+            )
+        )
     )
 }
 
